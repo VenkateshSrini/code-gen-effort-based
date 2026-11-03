@@ -1,0 +1,5 @@
+tools:
+  - name: example_tool
+    description: Describe what the tool does.
+    input_schema: {type: object, properties: {query: {type: string}}, required: [query]}
+    implementation: "package.module:function"

@@ -1,0 +1,17 @@
+# Expected behavior shared by the main app and every template (single source of truth).
+# valid: loads and validates without errors.
+# load_error_path: loading fails and the message names this field path.
+# load_error_contains: loading fails and the message contains this text.
+# issue_code: loads, but validation reports this error code (templates must also reject it).
+single_agent.yaml: {valid: true}
+orchestrator_workers.yaml: {valid: true}
+pipeline.yaml: {valid: true}
+parallel_merge.yaml: {valid: true}
+invalid/unknown_key.yaml: {load_error_path: agents.0.bogus}
+invalid/bare_no.yaml: {load_error_path: project_name}
+invalid/missing_field.yaml: {load_error_path: topology}
+invalid/bad_version.yaml: {load_error_contains: spec_version}
+invalid/duplicate_agent.yaml: {issue_code: agents.duplicate}
+invalid/unknown_entry.yaml: {issue_code: entry.unknown}
+invalid/undeclared_placeholder.yaml: {issue_code: template.placeholder}
+invalid/parallel_no_merge.yaml: {issue_code: topology.merge}

@@ -1,0 +1,38 @@
+spec_version: 1
+project_name: Fixture Single
+framework: maf
+providers: [openai]
+effort: medium
+topology: orchestrator_worker
+topology_justification: One agent is enough for this fixture.
+entry_agent: fx_nobody
+merge_step: null
+tools: []
+agents:
+  - name: fx_single_helper
+    role: Answers one question per run.
+    system_prompt: |
+      You answer the fixture question in one short sentence.
+    user_prompt_template: |
+      Question: {question}
+    inputs: [question]
+    tools: []
+    model: {provider: openai, id: fake-small-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: low
+    model_rationale: A small model is enough for a one-line answer.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 200, output_tokens_per_call: 50}
+eval_cases:
+  - name: fx_basic_question
+    input: {question: "What is a fixture?"}
+    expected_output: null
+    rubric: The answer is one short sentence.
+    expected_tools: []
+    kinds: [output_rubric]
+  - name: fx_odd_question
+    input: {question: "?"}
+    expected_output: null
+    rubric: The answer admits the question is unclear.
+    expected_tools: []
+    kinds: [output_rubric]

@@ -1,0 +1,388 @@
+{
+  "$defs": {
+    "AgentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "complexity": {
+          "$ref": "#/$defs/Complexity"
+        },
+        "estimate": {
+          "$ref": "#/$defs/Estimate"
+        },
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        },
+        "model": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "model_rationale": {
+          "title": "Model Rationale",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "system_prompt": {
+          "title": "System Prompt",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "upgrade_justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upgrade Justification"
+        },
+        "user_prompt_template": {
+          "title": "User Prompt Template",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "system_prompt",
+        "user_prompt_template",
+        "inputs",
+        "tools",
+        "complexity",
+        "model",
+        "model_rationale",
+        "estimate"
+      ],
+      "title": "AgentSpec",
+      "type": "object"
+    },
+    "Complexity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Complexity",
+      "type": "string"
+    },
+    "Effort": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Effort",
+      "type": "string"
+    },
+    "Estimate": {
+      "additionalProperties": false,
+      "properties": {
+        "calls_per_run": {
+          "exclusiveMinimum": 0,
+          "title": "Calls Per Run",
+          "type": "integer"
+        },
+        "input_tokens_per_call": {
+          "exclusiveMinimum": 0,
+          "title": "Input Tokens Per Call",
+          "type": "integer"
+        },
+        "output_tokens_per_call": {
+          "exclusiveMinimum": 0,
+          "title": "Output Tokens Per Call",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "calls_per_run",
+        "input_tokens_per_call",
+        "output_tokens_per_call"
+      ],
+      "title": "Estimate",
+      "type": "object"
+    },
+    "EvalCase": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_output": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Output"
+        },
+        "expected_tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Tools",
+          "type": "array"
+        },
+        "input": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Input",
+          "type": "object"
+        },
+        "kinds": {
+          "items": {
+            "$ref": "#/$defs/EvalKind"
+          },
+          "title": "Kinds",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rubric"
+        }
+      },
+      "required": [
+        "name",
+        "input",
+        "kinds"
+      ],
+      "title": "EvalCase",
+      "type": "object"
+    },
+    "EvalKind": {
+      "enum": [
+        "output_rubric",
+        "tool_trajectory"
+      ],
+      "title": "EvalKind",
+      "type": "string"
+    },
+    "Framework": {
+      "enum": [
+        "maf",
+        "strands"
+      ],
+      "title": "Framework",
+      "type": "string"
+    },
+    "ModelRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        }
+      },
+      "required": [
+        "provider",
+        "id"
+      ],
+      "title": "ModelRef",
+      "type": "object"
+    },
+    "Provider": {
+      "enum": [
+        "anthropic",
+        "openai",
+        "bedrock",
+        "foundry",
+        "vertex"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "ToolSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "implementation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Implementation"
+        },
+        "input_schema": {
+          "additionalProperties": true,
+          "title": "Input Schema",
+          "type": "object"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "input_schema"
+      ],
+      "title": "ToolSpec",
+      "type": "object"
+    },
+    "Topology": {
+      "enum": [
+        "pipeline",
+        "orchestrator_worker",
+        "parallel"
+      ],
+      "title": "Topology",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Content of the spec file. Built from a Plan by `spec.build_spec`.",
+  "properties": {
+    "agents": {
+      "items": {
+        "$ref": "#/$defs/AgentSpec"
+      },
+      "minItems": 1,
+      "title": "Agents",
+      "type": "array"
+    },
+    "effort": {
+      "$ref": "#/$defs/Effort"
+    },
+    "entry_agent": {
+      "title": "Entry Agent",
+      "type": "string"
+    },
+    "eval_cases": {
+      "items": {
+        "$ref": "#/$defs/EvalCase"
+      },
+      "title": "Eval Cases",
+      "type": "array"
+    },
+    "framework": {
+      "$ref": "#/$defs/Framework"
+    },
+    "merge_step": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Merge Step"
+    },
+    "project_name": {
+      "title": "Project Name",
+      "type": "string"
+    },
+    "providers": {
+      "items": {
+        "$ref": "#/$defs/Provider"
+      },
+      "title": "Providers",
+      "type": "array"
+    },
+    "spec_version": {
+      "title": "Spec Version",
+      "type": "integer"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/ToolSpec"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "topology": {
+      "$ref": "#/$defs/Topology"
+    },
+    "topology_justification": {
+      "title": "Topology Justification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "spec_version",
+    "project_name",
+    "framework",
+    "providers",
+    "effort",
+    "topology",
+    "topology_justification",
+    "entry_agent",
+    "merge_step",
+    "tools",
+    "agents",
+    "eval_cases"
+  ],
+  "title": "ProjectSpec",
+  "type": "object"
+}

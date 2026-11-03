@@ -1,0 +1,129 @@
+{
+  "credential_variables": {
+    "anthropic": [
+      "ANTHROPIC_API_KEY",
+      "ANTHROPIC_BASE_URL"
+    ],
+    "bedrock": [
+      "AWS_REGION",
+      "AWS_ACCESS_KEY_ID",
+      "AWS_SECRET_ACCESS_KEY",
+      "AWS_SESSION_TOKEN"
+    ],
+    "foundry": [
+      "FOUNDRY_PROJECT_ENDPOINT"
+    ],
+    "openai": [
+      "OPENAI_API_KEY",
+      "OPENAI_BASE_URL"
+    ],
+    "vertex": [
+      "GOOGLE_CLOUD_PROJECT",
+      "GOOGLE_CLOUD_LOCATION"
+    ]
+  },
+  "modules": {
+    "agents": [
+      {
+        "name": "build_agent",
+        "params": [
+          "spec",
+          "settings",
+          "tools"
+        ]
+      },
+      {
+        "name": "run_topology",
+        "params": [
+          "spec",
+          "user_input"
+        ]
+      }
+    ],
+    "evaluation": [
+      {
+        "name": "evaluate",
+        "params": [
+          "spec",
+          "cases"
+        ]
+      },
+      {
+        "name": "write_eval_report",
+        "params": [
+          "report",
+          "path"
+        ]
+      }
+    ],
+    "providers": [
+      {
+        "name": "make_model",
+        "params": [
+          "settings",
+          "provider",
+          "model_id"
+        ]
+      },
+      {
+        "name": "supported_providers",
+        "params": []
+      }
+    ],
+    "settings": [
+      {
+        "name": "load_settings",
+        "params": []
+      },
+      {
+        "name": "require_credentials",
+        "params": [
+          "settings",
+          "providers"
+        ]
+      }
+    ],
+    "spec_model": [
+      {
+        "name": "load_spec",
+        "params": [
+          "path"
+        ]
+      }
+    ],
+    "telemetry": [
+      {
+        "name": "capture_spans",
+        "params": null
+      },
+      {
+        "name": "dump_spans",
+        "params": null
+      }
+    ],
+    "tool_loader": [
+      {
+        "name": "resolve_tools",
+        "params": [
+          "spec"
+        ]
+      }
+    ]
+  },
+  "runtime_variables": [
+    "SPEC_PATH",
+    "REQUEST_TIMEOUT_SECONDS",
+    "AGENT_MAX_REQUESTS",
+    "DEFAULT_MAX_OUTPUT_TOKENS",
+    "EVAL_REPETITIONS",
+    "EVAL_PASS_THRESHOLD",
+    "EVAL_JUDGE_PROVIDER",
+    "EVAL_JUDGE_MODEL_ID",
+    "RUNS_DIRNAME",
+    "EVAL_RESULTS_FILENAME",
+    "OTEL_TRACES_FILENAME",
+    "OTEL_CAPTURE_CONTENT"
+  ],
+  "spec_version": 1,
+  "stub_marker": "NOT_IMPLEMENTED"
+}

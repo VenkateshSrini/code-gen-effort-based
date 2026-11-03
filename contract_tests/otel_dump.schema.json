@@ -1,0 +1,37 @@
+{
+  "$defs": {
+    "Framework": {
+      "enum": [
+        "maf",
+        "strands"
+      ],
+      "title": "Framework",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "framework": {
+      "$ref": "#/$defs/Framework"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "spans": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Spans",
+      "type": "array"
+    }
+  },
+  "required": [
+    "framework",
+    "run_id",
+    "spans"
+  ],
+  "title": "OtelDump",
+  "type": "object"
+}

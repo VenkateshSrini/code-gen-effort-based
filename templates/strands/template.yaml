@@ -1,0 +1,8 @@
+framework: strands
+spec_version: 1
+supported_providers:
+- anthropic
+- bedrock
+- openai
+- vertex
+verified_at: '2026-11-03T03:10:52.157406+00:00'

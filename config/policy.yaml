@@ -1,0 +1,31 @@
+# Placeholder policy. Tier names are yours to define; confirm dependency names before use.
+tiers: [small, medium, large]
+complexity_min_tier:
+  low: small
+  medium: small
+  high: medium
+  critical: large
+effort_tiers:
+  low: [small]
+  high: [large]
+forbidden_literal_patterns:
+  - 'https?://'
+  - '\b(claude|gpt|gemini|amazon\.)[-\w.]*\d'
+secret_patterns:   # key-like strings that must never appear in committed files
+  - '\b(sk|ghp|xox)[-_][A-Za-z0-9]{16,}'
+  - 'AKIA[0-9A-Z]{16}'
+forbidden_tool_patterns:   # other package managers: this project uses uv only
+  - '\b(pip|pip3|pipenv|poetry|virtualenv|conda)\b'
+  - 'requirements\.txt'
+common_dependencies: [pydantic, pydantic-settings, pyyaml, opentelemetry-sdk]
+framework_dependencies:
+  maf:
+    - agent-framework-core
+    - agent-framework-openai
+    - agent-framework-anthropic
+    - agent-framework-bedrock
+    - agent-framework-foundry
+    - agent-framework-gemini
+    - azure-identity
+  strands: [strands-agents, strands-agents-evals]
+required_gitignore_entries: [.env, .venv/, runs/, __pycache__/, .mypy_cache/, .ruff_cache/, .pytest_cache/]

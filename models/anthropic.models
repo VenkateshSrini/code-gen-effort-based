@@ -1,0 +1,47 @@
+# Source: https://platform.claude.com/docs/en/about-claude/models/overview and
+# https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-02).
+# Prices are USD per million tokens, standard (non-batch, non-cached).
+# tier and rank are our own judgment (rank must be comparable across ALL providers); edit freely.
+# Legacy models are omitted: the pages gave no context window or output limit for them.
+provider: anthropic
+models:
+  - id: 'claude-fable-5-1'
+    tier: large
+    rank: 100
+    context_window: 1000000
+    max_output_tokens: 128000
+    input_price_per_mtok: 10
+    output_price_per_mtok: 50
+    currency: USD
+    enabled: true
+    notes: Demanding reasoning and long-horizon agentic work. Latency "Slower".
+  - id: 'claude-opus-5-5'
+    tier: large
+    rank: 90
+    context_window: 1000000
+    max_output_tokens: 128000
+    input_price_per_mtok: 4
+    output_price_per_mtok: 20
+    currency: USD
+    enabled: true
+    notes: Long-running agentic coding and knowledge work. Latency "Moderate".
+  - id: 'claude-sonnet-5-5'
+    tier: medium
+    rank: 70
+    context_window: 1000000
+    max_output_tokens: 128000
+    input_price_per_mtok: 2
+    output_price_per_mtok: 10
+    currency: USD
+    enabled: true
+    notes: Best combination of speed and intelligence. Latency "Fast".
+  - id: 'claude-haiku-5-5'
+    tier: small
+    rank: 30
+    context_window: 1000000
+    max_output_tokens: 128000
+    input_price_per_mtok: 0.1
+    output_price_per_mtok: 0.5
+    currency: USD
+    enabled: true
+    notes: High-volume, latency-sensitive tasks. Price is for prompts up to 100,000 tokens; above that it is 0.5 input / 2.5 output. Latency "Fastest".

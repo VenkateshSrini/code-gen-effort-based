@@ -1,0 +1,49 @@
+# Source: https://developers.openai.com/api/docs/models and
+# https://developers.openai.com/api/docs/pricing (read 2026-11-02).
+# Prices are USD per million tokens, Standard tier, short context (up to 272K input tokens).
+# Above 272K the pricing page lists higher prices (not modeled here).
+# tier and rank are our own judgment (rank must be comparable across ALL providers); edit freely.
+# Other models on the pricing page (gpt-6-sol, gpt-5.6-*, gpt-5.5, gpt-5.4*) are omitted:
+# the pages read gave no context window or output limit for them. Add them if you need them.
+provider: openai
+models:
+  - id: 'gpt-6-astra'
+    tier: large
+    rank: 100
+    context_window: 1050000
+    max_output_tokens: 128000
+    input_price_per_mtok: 10
+    output_price_per_mtok: 50
+    currency: USD
+    enabled: true
+    notes: Flagship. Most capable model for the most demanding work.
+  - id: 'gpt-6.1-sol'
+    tier: medium
+    rank: 70
+    context_window: 1050000
+    max_output_tokens: 128000
+    input_price_per_mtok: 2
+    output_price_per_mtok: 10
+    currency: USD
+    enabled: true
+    notes: Near-Astra performance for complex work at a lower cost.
+  - id: 'gpt-6.1-terra'
+    tier: medium
+    rank: 50
+    context_window: 1050000
+    max_output_tokens: 128000
+    input_price_per_mtok: 1
+    output_price_per_mtok: 5
+    currency: USD
+    enabled: true
+    notes: Fast, efficient model for visual reasoning, computer use and natural writing.
+  - id: 'gpt-6-luna'
+    tier: small
+    rank: 30
+    context_window: 1050000
+    max_output_tokens: 128000
+    input_price_per_mtok: 0.1
+    output_price_per_mtok: 0.5
+    currency: USD
+    enabled: true
+    notes: Most efficient model for focused, high-volume tasks.

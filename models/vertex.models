@@ -1,0 +1,14 @@
+# Fake models only, by design: which models exist depends on what your vertex subscription hosts.
+# Replace with real ids, tiers and prices from your own account before using this provider.
+provider: vertex
+models:
+  - id: 'fake-small-1'
+    tier: small
+    rank: 1
+    context_window: null
+    max_output_tokens: null
+    input_price_per_mtok: null
+    output_price_per_mtok: null
+    currency: USD
+    enabled: true
+    notes: fake placeholder

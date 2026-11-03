@@ -1,0 +1,9 @@
+framework: maf
+spec_version: 1
+supported_providers:
+- anthropic
+- bedrock
+- foundry
+- openai
+- vertex
+verified_at: '2026-11-03T03:13:13.709772+00:00'

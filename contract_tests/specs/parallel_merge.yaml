@@ -1,0 +1,66 @@
+spec_version: 1
+project_name: Fixture Parallel
+framework: maf
+providers: [openai, anthropic]
+effort: medium
+topology: parallel
+topology_justification: Two independent reviews run together, then one agent merges them.
+entry_agent: fx_reviewer_a
+merge_step: fx_merger
+tools: []
+agents:
+  - name: fx_reviewer_a
+    role: First independent reviewer.
+    system_prompt: |
+      Review the document and list its two biggest weaknesses.
+    user_prompt_template: |
+      Document: {document}
+    inputs: [document]
+    tools: []
+    model: {provider: openai, id: fake-small-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: low
+    model_rationale: Simple review.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 600, output_tokens_per_call: 100}
+  - name: fx_reviewer_b
+    role: Second independent reviewer.
+    system_prompt: |
+      Review the document and list its two biggest strengths.
+    user_prompt_template: |
+      Document: {document}
+    inputs: [document]
+    tools: []
+    model: {provider: anthropic, id: fake-anth-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: low
+    model_rationale: Mixed providers give a second opinion.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 600, output_tokens_per_call: 100}
+  - name: fx_merger
+    role: Combines both reviews.
+    system_prompt: |
+      Merge the two reviews into one balanced summary of four bullet points.
+    user_prompt_template: |
+      Reviews: {reviews}
+    inputs: [reviews]
+    tools: []
+    model: {provider: openai, id: fake-medium-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: medium
+    model_rationale: Merging needs a little more reasoning.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 400, output_tokens_per_call: 150}
+eval_cases:
+  - name: fx_parallel_normal
+    input: {document: The plan ships in March and costs little.}
+    expected_output: null
+    rubric: The summary has four bullet points.
+    expected_tools: []
+    kinds: [output_rubric]
+  - name: fx_parallel_empty
+    input: {document: ""}
+    expected_output: null
+    rubric: The summary says there was nothing to review.
+    expected_tools: []
+    kinds: [output_rubric]

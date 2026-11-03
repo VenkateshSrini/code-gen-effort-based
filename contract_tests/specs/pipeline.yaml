@@ -1,0 +1,66 @@
+spec_version: 1
+project_name: Fixture Pipeline
+framework: maf
+providers: [openai]
+effort: medium
+topology: pipeline
+topology_justification: Extract, then translate, then polish, always in that order.
+entry_agent: fx_step_one
+merge_step: null
+tools: []
+agents:
+  - name: fx_step_one
+    role: Extracts the key sentence.
+    system_prompt: |
+      Return only the single most important sentence of the text.
+    user_prompt_template: |
+      Text: {text}
+    inputs: [text]
+    tools: []
+    model: {provider: openai, id: fake-small-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: low
+    model_rationale: Simple extraction.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 500, output_tokens_per_call: 60}
+  - name: fx_step_two
+    role: Rewrites the sentence in plain words.
+    system_prompt: |
+      Rewrite the sentence using plain words.
+    user_prompt_template: |
+      Sentence: {sentence}
+    inputs: [sentence]
+    tools: []
+    model: {provider: openai, id: fake-small-1}
+    temperature: 0.2
+    max_output_tokens: 200
+    complexity: low
+    model_rationale: Simple rewriting.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 100, output_tokens_per_call: 60}
+  - name: fx_step_three
+    role: Polishes the final wording.
+    system_prompt: |
+      Fix grammar and return only the final sentence.
+    user_prompt_template: |
+      Draft: {draft}
+    inputs: [draft]
+    tools: []
+    model: {provider: openai, id: fake-small-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: low
+    model_rationale: Light polishing.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 100, output_tokens_per_call: 60}
+eval_cases:
+  - name: fx_pipeline_normal
+    input: {text: The harbor opens at dawn. Boats leave shortly after.}
+    expected_output: null
+    rubric: The result is one clear sentence about the harbor.
+    expected_tools: []
+    kinds: [output_rubric]
+  - name: fx_pipeline_short
+    input: {text: Hi.}
+    expected_output: null
+    rubric: The result is one short sentence.
+    expected_tools: []
+    kinds: [output_rubric]

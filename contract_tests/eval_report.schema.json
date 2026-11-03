@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "EvalCaseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "output_excerpt": {
+          "title": "Output Excerpt",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "repetition": {
+          "title": "Repetition",
+          "type": "integer"
+        },
+        "scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "tools_used": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools Used",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "repetition",
+        "scores",
+        "passed",
+        "reasons",
+        "tools_used",
+        "output_excerpt"
+      ],
+      "title": "EvalCaseResult",
+      "type": "object"
+    },
+    "EvalSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "pass_rate": {
+          "title": "Pass Rate",
+          "type": "number"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pass_rate",
+        "threshold",
+        "passed"
+      ],
+      "title": "EvalSummary",
+      "type": "object"
+    },
+    "Framework": {
+      "enum": [
+        "maf",
+        "strands"
+      ],
+      "title": "Framework",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/EvalCaseResult"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "framework": {
+      "$ref": "#/$defs/Framework"
+    },
+    "framework_version": {
+      "title": "Framework Version",
+      "type": "string"
+    },
+    "judge_model": {
+      "title": "Judge Model",
+      "type": "string"
+    },
+    "started_at": {
+      "title": "Started At",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/EvalSummary"
+    }
+  },
+  "required": [
+    "framework",
+    "framework_version",
+    "judge_model",
+    "started_at",
+    "cases",
+    "summary"
+  ],
+  "title": "EvalReport",
+  "type": "object"
+}

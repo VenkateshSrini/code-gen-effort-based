@@ -1,0 +1,75 @@
+spec_version: 1
+project_name: Fixture Orchestra
+framework: maf
+providers: [openai]
+effort: medium
+topology: orchestrator_worker
+topology_justification: A lead delegates research and writing to two specialists.
+entry_agent: fx_lead
+merge_step: null
+tools:
+  - name: fx_basename
+    description: Return the last part of a path.
+    input_schema:
+      type: object
+      properties:
+        path: {type: string}
+      required: [path]
+    implementation: "os.path:basename"
+agents:
+  - name: fx_lead
+    role: Plans the work and delegates it.
+    system_prompt: |
+      You lead a small team. Delegate research to fx_researcher and writing to fx_writer,
+      then return the final text.
+    user_prompt_template: |
+      Topic: {topic}
+    inputs: [topic]
+    tools: []
+    model: {provider: openai, id: fake-medium-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: high
+    model_rationale: Coordination needs a mid-tier model.
+    estimate: {calls_per_run: 2, input_tokens_per_call: 800, output_tokens_per_call: 300}
+  - name: fx_researcher
+    role: Collects facts about the task.
+    system_prompt: |
+      You collect three short facts about the task you are given.
+    user_prompt_template: |
+      Task: {task}
+    inputs: [task]
+    tools: [fx_basename]
+    model: {provider: openai, id: fake-small-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: low
+    model_rationale: Simple fact lookup.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 300, output_tokens_per_call: 150}
+  - name: fx_writer
+    role: Writes the final text.
+    system_prompt: |
+      You write one short paragraph from the notes you are given.
+    user_prompt_template: |
+      Notes: {task}
+    inputs: [task]
+    tools: []
+    model: {provider: openai, id: fake-small-1}
+    temperature: null
+    max_output_tokens: null
+    complexity: low
+    model_rationale: Short paragraph writing.
+    estimate: {calls_per_run: 1, input_tokens_per_call: 400, output_tokens_per_call: 200}
+eval_cases:
+  - name: fx_orchestra_normal
+    input: {topic: Tide pools}
+    expected_output: null
+    rubric: The text is one paragraph about tide pools.
+    expected_tools: []
+    kinds: [output_rubric]
+  - name: fx_orchestra_tool_use
+    input: {topic: Report at /data/reports/q3.txt}
+    expected_output: null
+    rubric: null
+    expected_tools: [fx_basename]
+    kinds: [tool_trajectory]

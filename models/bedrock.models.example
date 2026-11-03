@@ -1,0 +1,13 @@
+# Placeholder ids and null prices. Fill from the provider official pages.
+provider: bedrock
+models:
+  - id: fake-small-1
+    tier: small
+    rank: 1
+    context_window: null
+    max_output_tokens: null
+    input_price_per_mtok: null
+    output_price_per_mtok: null
+    currency: USD
+    enabled: true
+    notes: replace me
